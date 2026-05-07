@@ -1,0 +1,14 @@
+fivetran_shopify:
+  outputs:
+    prod:
+      dataset: "{{ var('wndrs_client_bq_dataset') }}"
+      fixed_retries: 1
+      keyfile: /usr/dbt-service/warehouse_config/bigquery/sa.json
+      location: "{{ var('wndrs_client_bq_region') }}"
+      method: service-account
+      priority: interactive
+      project: "{{ var('wndrs_client_bq_project_id') }}"
+      threads: 1
+      timeout_seconds: "{{ var('dbt_timeout_seconds', 300) }}"
+      type: bigquery
+  target: prod
